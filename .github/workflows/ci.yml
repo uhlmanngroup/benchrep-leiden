@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13", "3.14"]
+    env:
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      NUMBA_NUM_THREADS: "2"
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Build the source distribution and wheel
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build
+          for notice in LICENSE LICENSE.BenchRep; do
+            test -s "$notice"
+            unzip -p dist/*.whl "*.dist-info/licenses/$notice" | cmp - "$notice"
+          done
+
+      - name: Install the plugin wheel with BenchRep from main
+        run: |
+          python -m pip install "torch>=2.4,<3" "torchvision>=0.19,<1" \
+            --index-url https://download.pytorch.org/whl/cpu
+          wheels=(dist/*.whl)
+          python -m pip install "${wheels[0]}[test]" \
+            "benchrep @ git+https://github.com/uhlmanngroup/BenchRep.git@main"
+          python -m pip check
+
+      - name: Run unit and integration tests
+        run: python -m pytest -q tests
