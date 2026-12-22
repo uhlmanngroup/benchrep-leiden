@@ -4,11 +4,10 @@ This plugin adds [Leiden clustering](https://scanpy.scverse.org/en/stable/api/ge
 
 ## Installation
 
-Install both packages in the same Python 3.12+ environment using Git. If you already have `benchrep>=0.1.0.dev1,<0.2`, run only the second command.
+Install the plugin in your BenchRep environment (Python 3.12 or newer). If BenchRep is missing, pip installs it automatically.
 
 ```bash
-python -m pip install "benchrep @ git+https://github.com/uhlmanngroup/BenchRep.git@main"
-python -m pip install "benchrep-leiden @ git+https://github.com/uhlmanngroup/benchrep-leiden.git@main"
+python -m pip install "benchrep-leiden==1.0.0a1"
 ```
 
 ## Usage
