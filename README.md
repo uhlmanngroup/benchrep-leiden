@@ -27,4 +27,4 @@ BenchRep stores the cluster labels in `adata.obs["leiden"]`. The separate `neigh
 
 ## License
 
-This plugin is licensed under [GPL-3.0-or-later](LICENSE). Code adapted from BenchRep retains its [BSD 3-Clause notice](LICENSE.BenchRep).
+This plugin is licensed under [GPL-3.0-or-later](https://github.com/uhlmanngroup/benchrep-leiden/blob/v1.0.0a1/LICENSE). Code adapted from BenchRep retains its [BSD 3-Clause notice](https://github.com/uhlmanngroup/benchrep-leiden/blob/v1.0.0a1/LICENSE.BenchRep).
